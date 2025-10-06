@@ -91,7 +91,7 @@ Check the `plots/` folder for:
 - `roc_curves.png` - Model performance comparison
 - `confusion_matrix.png` - Classification accuracy
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 FloodMapping/
@@ -126,7 +126,7 @@ The system uses SQLite with UK-specific tables:
 - **flood_events**: Historical flood occurrences
 - **soil_data**: Soil permeability (mm/hour) and water capacity (mm)
 
-## 🧠 Machine Learning Features
+##  Machine Learning Features
 
 ### Input Features (18 total)
 - **Weather**: 30-day rainfall averages, maximums, temperature, humidity
@@ -146,7 +146,7 @@ The system uses SQLite with UK-specific tables:
 - **Feature Importance**: Which factors most influence flood risk
 - **SHAP Values**: Model explainability (optional)
 
-## 📈 Using Real UK Data
+##  Using Real UK Data
 
 ### 1. Download HadUK-Grid Data
 ```bash
@@ -179,7 +179,7 @@ measurements = collector.collect_ea_measurements(station_ids, days_back=30)
 # Include date, region_id, flood_occurred (0/1), severity
 ```
 
-## 🎛️ Configuration
+## Configuration
 
 ### Model Parameters
 - **Flood Threshold**: Default 0.25 (25% historical flood frequency)
@@ -195,7 +195,7 @@ All data uses UK metric units:
 - **Elevation**: m (meters)
 - **Soil Permeability**: mm/hour
 
-## 🔍 Model Interpretation
+##  Model Interpretation
 
 ### Key Risk Factors
 The model identifies the most important flood risk factors:
@@ -210,21 +210,14 @@ The model identifies the most important flood risk factors:
 - **Low Risk**: < 25% historical flood frequency
 - **High Risk**: ≥ 25% historical flood frequency
 
-## 🚨 Limitations
+##  Limitations
 
 - **Sample Data**: Current implementation uses synthetic data for demonstration
 - **Small Dataset**: 5 regions is insufficient for production use
 - **Temporal**: No time series modeling (uses aggregated features)
 - **Spatial**: No geospatial analysis or interpolation
 
-## 🔮 Next Steps
-
-### For Production Use
-1. **Scale Up**: Collect data for all 300+ UK Local Authority Districts
-2. **Time Series**: Implement LSTM or ARIMA for temporal modeling
-3. **Geospatial**: Add spatial interpolation and neighborhood effects
-4. **Real-time**: Connect to live EA API for real-time predictions
-5. **Validation**: Cross-validate with insurance claims data
+##  Next Steps
 
 ### Advanced Features
 - **Ensemble Methods**: Combine multiple model types
@@ -232,7 +225,7 @@ The model identifies the most important flood risk factors:
 - **Climate Change**: Incorporate future climate projections
 - **Infrastructure**: Include flood defenses and drainage systems
 
-## 📚 References
+##  References
 
 - [Met Office HadUK-Grid](https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid)
 - [Environment Agency API](https://environment.data.gov.uk/flood-monitoring/doc/reference)
@@ -240,19 +233,5 @@ The model identifies the most important flood risk factors:
 - [ONS Geography](https://geoportal.statistics.gov.uk/)
 - [UK Flood Risk Assessment](https://www.gov.uk/guidance/flood-risk-assessment)
 
-## 📄 License
-
-This project is for educational and research purposes. Please ensure compliance with data source licenses and terms of use.
-
-## 🤝 Contributing
-
-Contributions welcome! Areas for improvement:
-- Additional UK data sources
-- Advanced ML models
-- Geospatial analysis
-- Real-time monitoring
-- Web interface
-
----
 
 **Note**: This system uses UK metric units throughout. All measurements are in millimeters (mm), meters (m), cubic meters per second (m³/s), and people per square kilometer (people/km²) as per UK standards.
