@@ -1,0 +1,359 @@
+{
+  "timestamp": "2025-10-04T14:06:28.647356",
+  "total_regions": 15,
+  "data": [
+    {
+      "name": "Westminster",
+      "lat": 51.4994,
+      "lng": -0.1245,
+      "population_density": 12000,
+      "avg_elevation": 15,
+      "area_km2": 21.5,
+      "river_density": 0.8,
+      "risk_factors": {
+        "overall": 0.545,
+        "rainfall": 0.28,
+        "elevation": 0.7,
+        "population": 0.6,
+        "river": 0.251
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Camden",
+      "lat": 51.529,
+      "lng": -0.1255,
+      "population_density": 9800,
+      "avg_elevation": 45,
+      "area_km2": 21.8,
+      "river_density": 0.6,
+      "risk_factors": {
+        "overall": 0.805,
+        "rainfall": 0.35,
+        "elevation": 0.1,
+        "population": 0.49,
+        "river": 0.201
+      },
+      "risk_level": "High Risk",
+      "recommendations": [
+        "Activate emergency procedures",
+        "Evacuate if necessary",
+        "Contact emergency services",
+        "Move valuables to higher ground"
+      ]
+    },
+    {
+      "name": "Islington",
+      "lat": 51.5446,
+      "lng": -0.1024,
+      "population_density": 15000,
+      "avg_elevation": 35,
+      "area_km2": 14.9,
+      "river_density": 0.4,
+      "risk_factors": {
+        "overall": 0.74,
+        "rainfall": 0.215,
+        "elevation": 0.3,
+        "population": 0.75,
+        "river": 0.085
+      },
+      "risk_level": "High Risk",
+      "recommendations": [
+        "Activate emergency procedures",
+        "Evacuate if necessary",
+        "Contact emergency services",
+        "Move valuables to higher ground"
+      ]
+    },
+    {
+      "name": "Hackney",
+      "lat": 51.5456,
+      "lng": -0.055,
+      "population_density": 13500,
+      "avg_elevation": 25,
+      "area_km2": 19.8,
+      "river_density": 0.7,
+      "risk_factors": {
+        "overall": 0.625,
+        "rainfall": 0.125,
+        "elevation": 0.5,
+        "population": 0.675,
+        "river": 0.209
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Tower Hamlets",
+      "lat": 51.5203,
+      "lng": -0.0293,
+      "population_density": 16000,
+      "avg_elevation": 8,
+      "area_km2": 19.8,
+      "river_density": 1.2,
+      "risk_factors": {
+        "overall": 0.57,
+        "rainfall": 0.23,
+        "elevation": 0.84,
+        "population": 0.8,
+        "river": 0.335
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Richmond upon Thames",
+      "lat": 51.4613,
+      "lng": -0.3037,
+      "population_density": 3200,
+      "avg_elevation": 25,
+      "area_km2": 57.4,
+      "river_density": 0.9,
+      "risk_factors": {
+        "overall": 0.665,
+        "rainfall": 0.185,
+        "elevation": 0.5,
+        "population": 0.16,
+        "river": 0.79
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Kingston upon Thames",
+      "lat": 51.4123,
+      "lng": -0.3004,
+      "population_density": 4500,
+      "avg_elevation": 20,
+      "area_km2": 37.3,
+      "river_density": 1.1,
+      "risk_factors": {
+        "overall": 0.685,
+        "rainfall": 0.285,
+        "elevation": 0.6,
+        "population": 0.225,
+        "river": 0.62
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Wandsworth",
+      "lat": 51.4567,
+      "lng": -0.192,
+      "population_density": 8500,
+      "avg_elevation": 18,
+      "area_km2": 34.3,
+      "river_density": 0.8,
+      "risk_factors": {
+        "overall": 0.515,
+        "rainfall": 0.215,
+        "elevation": 0.64,
+        "population": 0.425,
+        "river": 0.393
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Lambeth",
+      "lat": 51.4963,
+      "lng": -0.1117,
+      "population_density": 11000,
+      "avg_elevation": 12,
+      "area_km2": 26.8,
+      "river_density": 0.6,
+      "risk_factors": {
+        "overall": 0.775,
+        "rainfall": 0.39,
+        "elevation": 0.76,
+        "population": 0.55,
+        "river": 0.241
+      },
+      "risk_level": "High Risk",
+      "recommendations": [
+        "Activate emergency procedures",
+        "Evacuate if necessary",
+        "Contact emergency services",
+        "Move valuables to higher ground"
+      ]
+    },
+    {
+      "name": "Southwark",
+      "lat": 51.502,
+      "lng": -0.0877,
+      "population_density": 12000,
+      "avg_elevation": 10,
+      "area_km2": 28.9,
+      "river_density": 0.7,
+      "risk_factors": {
+        "overall": 0.775,
+        "rainfall": 0.35,
+        "elevation": 0.8,
+        "population": 0.6,
+        "river": 0.314
+      },
+      "risk_level": "High Risk",
+      "recommendations": [
+        "Activate emergency procedures",
+        "Evacuate if necessary",
+        "Contact emergency services",
+        "Move valuables to higher ground"
+      ]
+    },
+    {
+      "name": "Greenwich",
+      "lat": 51.4769,
+      "lng": 0.0005,
+      "population_density": 7500,
+      "avg_elevation": 15,
+      "area_km2": 47.3,
+      "river_density": 0.9,
+      "risk_factors": {
+        "overall": 0.69,
+        "rainfall": 0.215,
+        "elevation": 0.7,
+        "population": 0.375,
+        "river": 0.636
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Lewisham",
+      "lat": 51.4414,
+      "lng": -0.0117,
+      "population_density": 9000,
+      "avg_elevation": 22,
+      "area_km2": 35.2,
+      "river_density": 0.5,
+      "risk_factors": {
+        "overall": 0.79,
+        "rainfall": 0.235,
+        "elevation": 0.56,
+        "population": 0.45,
+        "river": 0.275
+      },
+      "risk_level": "High Risk",
+      "recommendations": [
+        "Activate emergency procedures",
+        "Evacuate if necessary",
+        "Contact emergency services",
+        "Move valuables to higher ground"
+      ]
+    },
+    {
+      "name": "Bromley",
+      "lat": 51.4038,
+      "lng": 0.0148,
+      "population_density": 2800,
+      "avg_elevation": 35,
+      "area_km2": 150.1,
+      "river_density": 0.3,
+      "risk_factors": {
+        "overall": 0.61,
+        "rainfall": 0.19,
+        "elevation": 0.3,
+        "population": 0.14,
+        "river": 0.703
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    },
+    {
+      "name": "Croydon",
+      "lat": 51.3762,
+      "lng": -0.0982,
+      "population_density": 4200,
+      "avg_elevation": 30,
+      "area_km2": 86.5,
+      "river_density": 0.4,
+      "risk_factors": {
+        "overall": 0.73,
+        "rainfall": 0.19,
+        "elevation": 0.4,
+        "population": 0.21,
+        "river": 0.539
+      },
+      "risk_level": "High Risk",
+      "recommendations": [
+        "Activate emergency procedures",
+        "Evacuate if necessary",
+        "Contact emergency services",
+        "Move valuables to higher ground"
+      ]
+    },
+    {
+      "name": "Sutton",
+      "lat": 51.3614,
+      "lng": -0.1937,
+      "population_density": 3800,
+      "avg_elevation": 28,
+      "area_km2": 43.8,
+      "river_density": 0.3,
+      "risk_factors": {
+        "overall": 0.635,
+        "rainfall": 0.125,
+        "elevation": 0.44,
+        "population": 0.19,
+        "river": 0.196
+      },
+      "risk_level": "Medium Risk",
+      "recommendations": [
+        "Increase monitoring frequency",
+        "Check flood defenses and drainage",
+        "Prepare emergency supplies",
+        "Monitor weather forecasts closely"
+      ]
+    }
+  ],
+  "statistics": {
+    "total_regions": 15,
+    "high_risk_regions": 6,
+    "medium_risk_regions": 9,
+    "low_risk_regions": 0,
+    "average_risk": 0.677,
+    "high_risk_percentage": 40.0
+  }
+}

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Flood Risk Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: White;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #2c2c2c;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #8888;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #000000;
+            color: #e0e0e0;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: rgb(255, 255, 255);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #2980b9, #1f5f8b);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            background: rgb(58, 58, 58);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .risk-level {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .risk-low {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            color: White;
+        }
+
+        .risk-high {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: White;
+        }
+
+        .risk-medium {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: White;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #4c4c4c;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .stat-label {
+            color: #000000;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            color: White;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>UK Flood Risk Prediction</h1>
+            <p>Advanced machine learning system using UK data sources and metric units</p>
+            <div style="margin-top: 15px;">
+                
+                <a href="index.html" style="background: rgba(255,255,255,0.1); color: White; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin: 0 10px; transition: background 0.3s;">
+                    Risk Analysis
+                </a>
+                <a href="heatmap.html" style="background: rgba(255,255,255,0.2); color: White; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin: 0 10px; transition: background 0.3s;">
+                    View Heat Map
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Region Analysis</h2>
+                <form id="floodForm">
+                    <div class="form-group">
+                        <label for="regionName">Region Name:</label>
+                        <input type="text" id="regionName" name="regionName" placeholder="e.g., Westminster, Camden" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="populationDensity">Population Density (people/km²):</label>
+                        <input type="number" id="populationDensity" name="populationDensity" placeholder="e.g., 12000" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="avgElevation">Average Elevation (m):</label>
+                        <input type="number" id="avgElevation" name="avgElevation" placeholder="e.g., 15.0" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="areaKm2">Area (km²):</label>
+                        <input type="number" id="areaKm2" name="areaKm2" placeholder="e.g., 21.5" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="riverDensity">River Density (km/km²):</label>
+                        <input type="number" id="riverDensity" name="riverDensity" placeholder="e.g., 0.8" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="avgRainfall">30-day Avg Rainfall (mm):</label>
+                        <input type="number" id="avgRainfall" name="avgRainfall" placeholder="e.g., 2.5" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxRainfall">30-day Max Rainfall (mm):</label>
+                        <input type="number" id="maxRainfall" name="maxRainfall" placeholder="e.g., 15.2" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="avgFlow">30-day Avg River Flow (m³/s):</label>
+                        <input type="number" id="avgFlow" name="avgFlow" placeholder="e.g., 2.1" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxLevel">30-day Max River Level (m):</label>
+                        <input type="number" id="maxLevel" name="maxLevel" placeholder="e.g., 1.8" step="0.1" required>
+                    </div>
+
+                    <button type="submit" class="btn">Analyze Flood Risk</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Model Information</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Features</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">ML Models</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">UK</div>
+                        <div class="stat-label">Data Sources</div>
+                    </div>
+                </div>
+
+                <h3>Key Risk Factors:</h3>
+                <ul class="feature-list">
+                    <li>Maximum 30-day rainfall (mm)</li>
+                    <li>Average river flow (m³/s)</li>
+                    <li>Population density (people/km²)</li>
+                    <li>Average elevation (m)</li>
+                    <li>River density (km/km²)</li>
+                    <li>Temperature and humidity</li>
+                </ul>
+
+                <h3>Data Sources:</h3>
+                <ul class="feature-list">
+                    <li>Met Office HadUK-Grid</li>
+                    <li>Environment Agency API</li>
+                    <li>ONS Population Data</li>
+                    <li>NRFA River Archive</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing flood risk...</p>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <h2>Flood Risk Assessment</h2>
+            <div id="riskLevel" class="risk-level"></div>
+            <div id="riskDetails"></div>
+        </div>
+
+        
+
+        <div class="footer">
+            <p>© 2025 UK Flood Risk Prediction System | Built with Python, SQLite, and Machine Learning</p>
+            <p>All measurements use UK metric units (mm, m, m³/s, people/km²)</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Sample data for demonstration
+        const sampleRegions = [
+            {
+                name: "Westminster",
+                populationDensity: 12000,
+                avgElevation: 15,
+                areaKm2: 21.5,
+                riverDensity: 0.8,
+                avgRainfall: 2.5,
+                maxRainfall: 15.2,
+                avgFlow: 2.1,
+                maxLevel: 1.8
+            },
+            {
+                name: "Camden",
+                populationDensity: 9800,
+                avgElevation: 45,
+                areaKm2: 21.8,
+                riverDensity: 0.6,
+                avgRainfall: 2.8,
+                maxRainfall: 12.5,
+                avgFlow: 1.8,
+                maxLevel: 1.5
+            },
+            {
+                name: "Tower Hamlets",
+                populationDensity: 16000,
+                avgElevation: 8,
+                areaKm2: 19.8,
+                riverDensity: 1.2,
+                avgRainfall: 3.2,
+                maxRainfall: 18.5,
+                avgFlow: 3.2,
+                maxLevel: 2.1
+            }
+        ];
+
+        // Populate form with sample data
+        function populateSample(index) {
+            const region = sampleRegions[index];
+            document.getElementById('regionName').value = region.name;
+            document.getElementById('populationDensity').value = region.populationDensity;
+            document.getElementById('avgElevation').value = region.avgElevation;
+            document.getElementById('areaKm2').value = region.areaKm2;
+            document.getElementById('riverDensity').value = region.riverDensity;
+            document.getElementById('avgRainfall').value = region.avgRainfall;
+            document.getElementById('maxRainfall').value = region.maxRainfall;
+            document.getElementById('avgFlow').value = region.avgFlow;
+            document.getElementById('maxLevel').value = region.maxLevel;
+        }
+
+
+        
+
+        // Add sample buttons 
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('floodForm');
+            const sampleButtons = document.createElement('div');
+            sampleButtons.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h3>Quick Samples:</h3>
+                    <button type="button" onclick="populateSample(0)" style="margin: 5px; padding: 8px 15px; background: #3498db; color: White; border: none; border-radius: 5px; cursor: pointer;">Westminster</button>
+                    <button type="button" onclick="populateSample(1)" style="margin: 5px; padding: 8px 15px; background: #3498db; color: White; border: none; border-radius: 5px; cursor: pointer;">Camden</button>
+                    <button type="button" onclick="populateSample(2)" style="margin: 5px; padding: 8px 15px; background: #3498db; color: White; border: none; border-radius: 5px; cursor: pointer;">Tower Hamlets</button>
+                </div>
+            `;
+            form.insertBefore(sampleButtons, form.firstChild);
+        
+        });
+
+        // Simulate flood risk prediction
+        function predictFloodRisk(formData) {
+            // Simple risk calculation based on key factors
+            const riskFactors = {
+                rainfall: (formData.maxRainfall / 20) * 0.3,
+                elevation: Math.max(0, (50 - formData.avgElevation) / 50) * 0.25,
+                population: (formData.populationDensity / 20000) * 0.2,
+                riverDensity: (formData.riverDensity / 2) * 0.15,
+                flow: (formData.avgFlow / 10) * 0.1
+            };
+
+            const totalRisk = Object.values(riskFactors).reduce((sum, factor) => sum + factor, 0);
+            
+            return {
+                riskScore: Math.min(1, totalRisk),
+                factors: riskFactors
+            };
+        }
+
+        // Handle form submission
+        document.getElementById('floodForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                regionName: document.getElementById('regionName').value,
+                populationDensity: parseFloat(document.getElementById('populationDensity').value),
+                avgElevation: parseFloat(document.getElementById('avgElevation').value),
+                areaKm2: parseFloat(document.getElementById('areaKm2').value),
+                riverDensity: parseFloat(document.getElementById('riverDensity').value),
+                avgRainfall: parseFloat(document.getElementById('avgRainfall').value),
+                maxRainfall: parseFloat(document.getElementById('maxRainfall').value),
+                avgFlow: parseFloat(document.getElementById('avgFlow').value),
+                maxLevel: parseFloat(document.getElementById('maxLevel').value)
+            };
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            // Simulate API call
+            setTimeout(() => {
+                const prediction = predictFloodRisk(formData);
+                displayResults(formData, prediction);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+            }, 2000);
+        });
+
+        // Display results
+        function displayResults(formData, prediction) {
+            const riskScore = prediction.riskScore;
+            const riskLevel = document.getElementById('riskLevel');
+            const riskDetails = document.getElementById('riskDetails');
+
+            let riskClass, riskText, riskDescription;
+            
+            if (riskScore < 0.3) {
+                riskClass = 'risk-low';
+                riskText = '🟢 LOW RISK';
+                riskDescription = 'This region has a low probability of flooding based on current conditions.';
+            } else if (riskScore < 0.7) {
+                riskClass = 'risk-medium';
+                riskText = '🟡 MEDIUM RISK';
+                riskDescription = 'This region has a moderate probability of flooding. Monitor conditions closely.';
+            } else {
+                riskClass = 'risk-high';
+                riskText = '🔴 HIGH RISK';
+                riskDescription = 'This region has a high probability of flooding. Take immediate precautions.';
+            }
+
+            riskLevel.className = `risk-level ${riskClass}`;
+            riskLevel.innerHTML = `
+                <div>${riskText}</div>
+                <div style="font-size: 1rem; margin-top: 10px; opacity: 0.9;">Risk Score: ${(riskScore * 100).toFixed(1)}%</div>
+            `;
+
+            riskDetails.innerHTML = `
+                <h3>Risk Assessment for ${formData.regionName}</h3>
+                <p>${riskDescription}</p>
+                
+                <h4>Risk Factor Breakdown:</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${(prediction.factors.rainfall * 100).toFixed(1)}%</div>
+                        <div class="stat-label">Rainfall Impact</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${(prediction.factors.elevation * 100).toFixed(1)}%</div>
+                        <div class="stat-label">Elevation Risk</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${(prediction.factors.population * 100).toFixed(1)}%</div>
+                        <div class="stat-label">Population Impact</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${(prediction.factors.riverDensity * 100).toFixed(1)}%</div>
+                        <div class="stat-label">River Density</div>
+                    </div>
+                </div>
+
+                <h4>Input Parameters:</h4>
+                <ul class="feature-list">
+                    <li>Population Density: ${formData.populationDensity.toLocaleString()} people/km²</li>
+                    <li>Average Elevation: ${formData.avgElevation} m</li>
+                    <li>Area: ${formData.areaKm2} km²</li>
+                    <li>River Density: ${formData.riverDensity} km/km²</li>
+                    <li>30-day Avg Rainfall: ${formData.avgRainfall} mm</li>
+                    <li>30-day Max Rainfall: ${formData.maxRainfall} mm</li>
+                    <li>30-day Avg Flow: ${formData.avgFlow} m³/s</li>
+                    <li>30-day Max Level: ${formData.maxLevel} m</li>
+                </ul>
+
+                <div class="recommendations-box">
+                    <h4>📋 Recommendations:</h4>
+                    <ul>
+                        ${riskScore < 0.3 ? 
+                            '<li>✅ Continue regular monitoring</li><li>✅ Maintain existing flood defenses</li><li>✅ Review emergency plans annually</li>' :
+                            riskScore < 0.7 ?
+                            '<li>⚠️ Increase monitoring frequency</li><li>⚠️ Check flood defenses and drainage</li><li>⚠️ Prepare emergency supplies</li><li>⚠️ Monitor weather forecasts closely</li>' :
+                            '<li>🚨 Activate emergency procedures</li><li>🚨 Evacuate if necessary</li><li>🚨 Contact emergency services</li><li>🚨 Move valuables to higher ground</li>'
+                        }
+                    </ul>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

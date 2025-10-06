@@ -1,0 +1,6 @@
+region_id,region_name,population_density,avg_elevation_m,area_km2,lat_centroid,lon_centroid,river_km_density
+1,Westminster,12000.0,15.0,21.5,51.4994,-0.1245,0.8
+2,Camden,9800.0,45.0,21.8,51.529,-0.1255,0.6
+3,Islington,15000.0,35.0,14.9,51.5446,-0.1024,0.4
+4,Hackney,13500.0,25.0,19.8,51.5456,-0.055,0.7
+5,Tower Hamlets,16000.0,8.0,19.8,51.5203,-0.0293,1.2

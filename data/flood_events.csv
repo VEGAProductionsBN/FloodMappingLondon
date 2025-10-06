@@ -1,0 +1,24 @@
+region_id,date,flood_occurred,severity,source,notes
+1,2023-09-19,1,0.498085363350677,Sample Data,Simulated flood event in Westminster
+2,2023-08-25,1,0.9557658429956633,Sample Data,Simulated flood event in Camden
+2,2023-01-05,1,0.569066740350831,Sample Data,Simulated flood event in Camden
+2,2024-06-15,1,0.9810264074373587,Sample Data,Simulated flood event in Camden
+2,2023-12-18,1,0.8154975062856415,Sample Data,Simulated flood event in Camden
+2,2025-06-30,1,0.8796161130753257,Sample Data,Simulated flood event in Camden
+2,2025-04-16,1,0.8471381742199839,Sample Data,Simulated flood event in Camden
+2,2025-03-29,1,0.6235616897977065,Sample Data,Simulated flood event in Camden
+3,2022-11-24,1,0.6504326984114147,Sample Data,Simulated flood event in Islington
+3,2025-02-09,1,0.9180337496684647,Sample Data,Simulated flood event in Islington
+3,2025-06-02,1,0.5649791071481312,Sample Data,Simulated flood event in Islington
+3,2025-07-21,1,0.9214491560795723,Sample Data,Simulated flood event in Islington
+3,2025-10-01,1,0.3512320092546566,Sample Data,Simulated flood event in Islington
+4,2023-03-06,1,0.6070778292493624,Sample Data,Simulated flood event in Hackney
+4,2025-04-04,1,0.8943363383960601,Sample Data,Simulated flood event in Hackney
+4,2025-09-27,1,0.500745711189383,Sample Data,Simulated flood event in Hackney
+4,2025-05-30,1,0.7194875584158587,Sample Data,Simulated flood event in Hackney
+5,2023-01-29,1,0.9700028100556002,Sample Data,Simulated flood event in Tower Hamlets
+5,2024-01-20,1,0.46581646878374106,Sample Data,Simulated flood event in Tower Hamlets
+5,2023-10-09,1,0.5445222998010162,Sample Data,Simulated flood event in Tower Hamlets
+5,2025-04-24,1,0.6798538608190398,Sample Data,Simulated flood event in Tower Hamlets
+5,2025-06-05,1,0.9979874472444703,Sample Data,Simulated flood event in Tower Hamlets
+5,2025-08-18,1,0.7106004646825619,Sample Data,Simulated flood event in Tower Hamlets
